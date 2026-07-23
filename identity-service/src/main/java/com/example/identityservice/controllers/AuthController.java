@@ -2,6 +2,7 @@ package com.example.identityservice.controllers;
 
 import com.example.identityservice.models.dtos.req.LoginReq;
 import com.example.identityservice.models.dtos.req.RegisterReq;
+import com.example.identityservice.models.dtos.req.TokenRefreshReq;
 import com.example.identityservice.models.dtos.wrapper.DataRes;
 import com.example.identityservice.models.services.IAuthService;
 import jakarta.validation.Valid;
@@ -46,6 +47,35 @@ public class AuthController
                         .status(HttpStatus.CREATED)
                         .code(201)
                         .data("Register successfully")
+                        .build()
+        );
+    }
+
+    /**
+     * @param req TokenRefreshReq
+     * @apiNote handle refresh token
+     */
+    @PostMapping("/refresh-token")
+    public ResponseEntity<?> handleRefreshToken(@Valid @RequestBody TokenRefreshReq req)
+    {
+        return ResponseEntity.status(HttpStatus.OK).body(
+                DataRes.builder()
+                        .status(HttpStatus.OK)
+                        .code(200)
+                        .data(authService.refreshAccessToken(req))
+                        .build()
+        );
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<?> handleLogout(@RequestHeader("Authorization") String authHeader)
+    {
+        authService.logout(authHeader);
+        return ResponseEntity.status(HttpStatus.OK).body(
+                DataRes.builder()
+                        .status(HttpStatus.OK)
+                        .code(200)
+                        .data("Logout successfully")
                         .build()
         );
     }

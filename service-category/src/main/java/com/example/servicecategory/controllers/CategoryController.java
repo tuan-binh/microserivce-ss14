@@ -21,18 +21,18 @@ public class CategoryController {
 
     @GetMapping
     public ResponseEntity<Page<CategoryResponse>> getCategories(
-            @RequestParam(required = false) String keyword,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
+            @RequestParam(required = false, name = "keyword") String keyword,
+            @RequestParam(defaultValue = "0", name = "page") int page,
+            @RequestParam(defaultValue = "10", name = "size") int size) {
         Pageable pageable = PageRequest.of(page, size);
         Page<CategoryResponse> categories;
-        
+
         if (keyword != null && !keyword.trim().isEmpty()) {
             categories = categoryService.searchCategories(keyword, pageable);
         } else {
             categories = categoryService.getAllCategories(pageable);
         }
-        
+
         return ResponseEntity.ok(categories);
     }
 

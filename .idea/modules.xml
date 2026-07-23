@@ -2,6 +2,10 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/api-gateway.main.iml" filepath="$PROJECT_DIR$/.idea/modules/api-gateway.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/identity-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/identity-service.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/service-category.main.iml" filepath="$PROJECT_DIR$/.idea/modules/service-category.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/service-category.test.iml" filepath="$PROJECT_DIR$/.idea/modules/service-category.test.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/ss14-refreshtoken-authorization.iml" filepath="$PROJECT_DIR$/.idea/ss14-refreshtoken-authorization.iml" />
     </modules>
   </component>

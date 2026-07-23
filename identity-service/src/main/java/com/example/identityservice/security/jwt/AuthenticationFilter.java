@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import com.example.identityservice.models.services.IRedisBlacklistService;
 import org.jspecify.annotations.NonNull;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -24,6 +25,7 @@ public class AuthenticationFilter extends OncePerRequestFilter
 {
     private final MyUserDetailsService userDetailsService;
     private final JwtUtils jwtUtils;
+    private final IRedisBlacklistService redisBlacklistService;
 
     @Override
     protected void doFilterInternal(@NonNull HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException
@@ -31,7 +33,7 @@ public class AuthenticationFilter extends OncePerRequestFilter
         try
         {
             String token = getTokenFromRequest(request);
-            if (token != null)
+            if (token != null && !redisBlacklistService.isTokenBlacklisted(token))
             {
                 String username = jwtUtils.extractUsername(token);
                 UserDetails userDetails = userDetailsService.loadUserByUsername(username);

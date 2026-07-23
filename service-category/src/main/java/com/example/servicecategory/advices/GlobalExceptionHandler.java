@@ -3,7 +3,6 @@ package com.example.servicecategory.advices;
 import com.example.servicecategory.exceptions.CategoryAlreadyExistsException;
 import com.example.servicecategory.exceptions.CategoryNotFoundException;
 import com.example.servicecategory.models.dtos.wrapper.ApiError;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
